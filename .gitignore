@@ -1,42 +1,54 @@
-# Ignore everything in the root except the "wp-content" directory
+# ---------------------------------------------------------------------------
+# WordPress core is environment, not source. Ignore everything at the root
+# except wp-content, then inside wp-content keep only code we authored.
+#
+# NOTE: Git cannot re-include a file if a PARENT DIRECTORY is excluded.
+# That is why each level below excludes `dir/*` (contents) and then
+# re-includes the specific children, rather than excluding `dir/`.
+# ---------------------------------------------------------------------------
+
 /*
 !/wp-content/
 
-# Within "wp-content", ignore everything except your theme/plugin
+# Within wp-content, keep themes, mu-plugins and plugins (filtered below)
 /wp-content/*
-!wp-content/themes/
-!wp-content/mu-plugins/
+!/wp-content/themes/
+!/wp-content/mu-plugins/
+!/wp-content/plugins/
 
-# Ignore specific directories and files in the theme
-wp-content/themes/fictional-university-theme/node_modules/
-wp-content/themes/fictional-university-theme/build/
-wp-content/themes/fictional-university-theme/build/*.css.map
-wp-content/themes/fictional-university-theme/build/*.js.map
-wp-content/themes/fictional-university-theme/build/index.js.map
-wp-content/themes/fictional-university-theme/build/style-index-rtl.css
-wp-content/themes/fictional-university-theme/build/index-rtl.css
-wp-content/themes/fictional-university-theme/build/index.asset.php
-wp-content/themes/fictional-university-theme/build/index.js
-wp-content/themes/fictional-university-theme/css/base/*.scss
-wp-content/themes/fictional-university-theme/css/base/*.css.map
-wp-content/themes/fictional-university-theme/css/modules/*.scss
-wp-content/themes/fictional-university-theme/css/modules/*.css.map
+# Themes: ours only
+/wp-content/themes/*
+!/wp-content/themes/fictional-university-theme/
 
-wp-content/plugins/
+# Plugins: ours only — third-party (ACF, Classic Editor, Loco Translate,
+# Manual Image Crop, Members, Regenerate Thumbnails, Akismet) is environment
+/wp-content/plugins/*
+!/wp-content/plugins/ourFirst-first-unique-plugin/
+!/wp-content/plugins/word-filter-plugin/
+!/wp-content/plugins/are-you-paying-attention/
+!/wp-content/plugins/featured-professor/
+!/wp-content/plugins/pets-custom-post-type/
+!/wp-content/plugins/announcement-plugin/
 
-# Except for the following plugins
-!wp-content/plugins/ourFirst-first-unique-plugin/**
-!wp-content/plugins/word-filter-plugin/**
-!wp-content/plugins/are-you-paying-attention/**
-!wp-content/plugins/featured-professor/**
+# ---------------------------------------------------------------------------
+# Derivable artifacts — ignored everywhere
+# `.scss` is SOURCE and stays tracked; `style.css` is the enqueued bundle and
+# stays tracked; `build/` ships so the plugins work from a clone.
+# ---------------------------------------------------------------------------
 
-# Ignore node_modules in specific plugins
-wp-content/plugins/are-you-paying-attention/node_modules/
-wp-content/plugins/featured-professor/node_modules/
+node_modules/
+vendor/
+*.log
+*.css.map
+*.js.map
 
-# Example for a plugin named "my-plugin"
-wp-content/plugins/my-plugin/node_modules/
-wp-content/plugins/my-plugin/vendor/
-wp-content/plugins/my-plugin/*.log
-wp-content/plugins/my-plugin/*.css.map
-wp-content/plugins/my-plugin/*.js.map
+# WP runtime noise
+wp-content/uploads/
+wp-content/upgrade/
+wp-content/cache/
+*.sql
+.env
+
+# Editor backups
+*~
+*.bak

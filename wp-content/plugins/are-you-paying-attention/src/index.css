@@ -1,0 +1,27 @@
+.paying-attention-edit-block {
+  padding: 20px;
+  border-radius: 2px;
+  border: 1px solid #d6d6d6;
+  background-color: #f1f1f1;
+}
+.paying-attention-edit-block .mark-as-correct {
+  color: #ffd700;
+  position: relative;
+  top: -3px;
+  -webkit-transition: -webkit-transform 0.3s ease-out;
+  transition: -webkit-transform 0.3s ease-out;
+  transition: transform 0.3s ease-out;
+  transition: transform 0.3s ease-out, -webkit-transform 0.3s ease-out;
+}
+.paying-attention-edit-block .mark-as-correct:hover {
+  -webkit-transform: scale(1.25) rotate(12deg);
+          transform: scale(1.25) rotate(12deg);
+}
+.paying-attention-edit-block .attention-delete {
+  color: #ff0000;
+  position: relative;
+  top: -5px;
+}
+.paying-attention-edit-block .attention-delete:hover {
+  color: #c20000 !important;
+}/*# sourceMappingURL=index.css.map */
