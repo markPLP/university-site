@@ -4,9 +4,10 @@
 
 # Within "wp-content", ignore everything except your theme/plugin
 /wp-content/*
-!/wp-content/themes/
-!/wp-content/mu-plugins/
+!wp-content/themes/
+!wp-content/mu-plugins/
 
+# Ignore specific directories and files in the theme
 wp-content/themes/fictional-university-theme/node_modules/
 wp-content/themes/fictional-university-theme/build/
 wp-content/themes/fictional-university-theme/build/*.css.map
@@ -21,14 +22,17 @@ wp-content/themes/fictional-university-theme/css/base/*.css.map
 wp-content/themes/fictional-university-theme/css/modules/*.scss
 wp-content/themes/fictional-university-theme/css/modules/*.css.map
 
+wp-content/plugins/
+
 # Except for the following plugins
 !wp-content/plugins/ourFirst-first-unique-plugin/**
 !wp-content/plugins/word-filter-plugin/**
 !wp-content/plugins/are-you-paying-attention/**
 !wp-content/plugins/featured-professor/**
 
-# Ignore node_modules in are-you-paying-attention plugin
+# Ignore node_modules in specific plugins
 wp-content/plugins/are-you-paying-attention/node_modules/
+wp-content/plugins/featured-professor/node_modules/
 
 # Example for a plugin named "my-plugin"
 wp-content/plugins/my-plugin/node_modules/

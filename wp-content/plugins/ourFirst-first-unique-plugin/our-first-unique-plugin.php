@@ -84,7 +84,7 @@ class WordCountAndTimePlugin {
   }
   
   function settings() {
-    
+    // step#3
     // 4 arguments
     // #1 'wcp_first_section' - The first argument is the name of the section that we want to create. FOUND ON add_settings_field
     // #2 'Display Settings - subtitle or NULL' - The second argument is the title of the section that we want to display on the form or NULL
@@ -93,20 +93,21 @@ class WordCountAndTimePlugin {
     // add_settings_section is to create a new section on the settings page 'wcp_first_section' - the name of the section
     add_settings_section('wcp_first_section', null, null, 'word-count-settings-page');
     
-    
+    // step#2
     // 5 arguments
     // #1 option_name in wp_option - 'wcp_location' - The first argument is the name of the option or setting that we want to tie this to.
-    // #2 'Display Location' - The second argument is the title of the field that we want to display on the form.
+    // #2 'Display Location' - label - The second argument is the title of the field that we want to display on the form.
     // #3 array($this, 'locationHTML') - The third argument is the callback function that will generate the HTML for the input field.
-    // #4 'word-count-settings-page' - So the fourth argument is the page slug for this settings page that we're working with.
+    // #4 'word-count-settings-page' - SLUG - So the fourth argument is the page slug for this settings page that we're working with.
     // #5 'wcp_first_section' - The fifth argument is the section that we want to add this field to.
     // the job of this function is to begin to build out the HTML input field for our form.
     add_settings_field('wcp_location', 'Display Location', array($this, 'locationHTML'), 'word-count-settings-page', 'wcp_first_section'); 
     
+    // step#1
     // use this register setting function once for each of the options.
     // 3 agruments  
     // #1 option group - unique name for the group of options
-    // #2 option name - unique name for the option location
+    // #2 option name - unique name for the option_name in wp_options - location
     // #3 sanitize callback - function that will sanitize the input
     register_setting('wordcountplugin', 'wcp_location', array('sanitize_callback' => array($this, 'sanitizeLocation'), 'default' => '0')); // 0 means the beginning of the post // 1 means the end of the post
 
@@ -170,7 +171,7 @@ class WordCountAndTimePlugin {
     // #1 page title
     // #2 menu title
     // #3 capability  - user role that can see this menu 'manage_options' - admin
-    // #4 menu slug     
+    // #4 menu slug - Create slug for the 1st time and to be used here
     // #5 callback function
     add_options_page('Word Count Settings', __('Word Count', 'wcpdomain'), 'manage_options', 'word-count-settings-page', array($this, 'ourHTML')); // array($this, 'ourHTML') - call the ourHTML function - $this refers to the current class
   }
@@ -181,6 +182,10 @@ class WordCountAndTimePlugin {
   <h1>Word Count Settings</h1>
   <form action="options.php" method="POST">
     <?php
+      // 1. Purpose: The settings_fields function is used to output hidden form fields and a nonce (a security token) for a specific settings group. This is necessary for the proper functioning and security of the settings form.
+      // 2. Syntax: The function takes one argument:
+      //    - The argument is the settings group name, which is a unique identifier for a group of settings. In this case, 'wordcountplugin' is the name of the settings group.
+      // 3. Usage: The settings_fields function is typically used within a form that handles the submission of settings. It ensures that the form includes the necessary hidden fields for WordPress to verify the form submission and process the settings correctly.
       settings_fields('wordcountplugin'); // group name 'wordcountplugin' from register_setting
       // slug found on add_settings_section or add_settings_field
       do_settings_sections('word-count-settings-page');

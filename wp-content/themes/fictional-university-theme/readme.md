@@ -745,7 +745,7 @@ Each user can only like a professor once. And we will also want to make sure tha
 
 # counting the words, Characters, and Read time
 
-1.                                                         add_filter('the_content', array($this, 'ifWrap'));
+1.                                                                                add_filter('the_content', array($this, 'ifWrap'));
 
 # Translations/ Localization(for PHP)
 
@@ -985,13 +985,142 @@ npm run build
 - import { InspectorControls, BlockControls, AlignmentToolbar } from "@wordpress/block-editor"
 - import { PanelBody, PanelRow,} from '@wordpress/components';
 
-````
+####################################
 
+# Featured professor plugin
 
+- npm init -y
+- npm install @wordpress/scripts
+
+#####################
+
+# Featured professor plugin - get the data via WordPress Data API (wp.data) selector in the Gutenberg/Block Editor JavaScript API. - Gutenberg Data API Selector.
+
+wp.data.select("core").getEntityRecords("postType", "professor", {per_page: -1})
+
+- import { useSelect } from '@wordpress/data';
+
+```js
+const allProfs = useSelect((select) => {
+  return select('core').getEntityRecords('postType', 'professor', {
+    per_page: -1,
+  });
+});
+```
+
+###################################
+
+# Featured professor plugin - Display in frontend
+
+1. create folder inc
+
+- create generateProfessorHTML.php
+- x
+
+###################################
+
+# Featured professor plugin - generate preview in editor
+
+1.  custom REST API endpoint
+    - add_action('rest_api_init', [$this, 'profHTML']);
+    - create the preview
+    ```js
+    import { useState, useEffect } from 'react';
+    import apiFetch from '@wordpress/api-fetch';
+    ```
+
+###################################
+
+# Featured professor plugin - Working with meta Data - relation between blog post and professor post
+
+Key points
+
+- register_meta('post', 'featuredprofessor', array())
+
+# Related Post to professor detail page
+
+1.  go to featured-professor.php
+    `php
+add_filter('the_content', [$this, 'addRelatedPosts']);
+`
+    ##########################################
+
+# Translations / Localization(Javascript)
+
+#########################
 
 ```php
+5n5U 1Wiq vhmG bnz3 zxXk KnpC Application Password Name
+      <div class="custom-nav">
+        <ul class="menu">
+          <li class="menu-item"><a href="#">Home</a></li>
+          <li class="menu-item menu-shop">
+            <a href="#">Shop</a>
+            <div class="mega-menu">
+              <!-- Column 1: All Categories -->
+              <div class="mega-col">
+                <h4>All Categories</h4>
+                <ul>
+                  <?php
+                        $categories = get_terms('product_cat');
+                        foreach ($categories as $category) {
+                            echo '<li><a href="' . get_term_link($category) . '">' . $category->name . '</a></li>';
+                        }
+                        ?>
+                </ul>
+              </div>
 
-````
+              <!-- Column 2: Pages -->
+              <div class="mega-col">
+                <h4>Shop Pages</h4>
+                <ul>
+                  <li><a href="/shop">Shop</a></li>
+                  <li><a href="/cart">Cart</a></li>
+                  <li><a href="/checkout">Checkout</a></li>
+                  <li><a href="/my-account">My Account</a></li>
+                </ul>
+              </div>
+              <!-- Column 3: Featured Products (Slider) -->
+              <div class="mega-col">
+                <h4>Featured Products</h4>
+                <div class="product-slider">
+                  <?php
+                      $args = array(
+                          'post_type'      => 'product',
+                          'posts_per_page' => 5,
+                          'tax_query'      => array(
+                              array(
+                                  'taxonomy' => 'product_cat',
+                                  'field'    => 'slug',
+                                  'terms'    => 'clothing' // Change this to your desired category slug
+                              ),
+                          ),
+                      );
+
+                      $loop = new WP_Query($args);
+
+                      while ($loop->have_posts()) : $loop->the_post();
+                          global $product;
+                  ?>
+                  <div class="product-item">
+                    <a href="<?php the_permalink(); ?>">
+                      <?php the_post_thumbnail('thumbnail'); ?>
+                      <h5><?php the_title(); ?></h5>
+                    </a>
+                    <p><?php echo $product->get_price_html(); ?></p>
+                    <a href="<?php echo esc_url($product->add_to_cart_url()); ?>" class="add-to-cart button">
+                      <?php echo esc_html($product->add_to_cart_text()); ?>
+                    </a>
+                  </div>
+                  <?php endwhile; wp_reset_postdata(); ?>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="menu-item"><a href="#">Contact</a></li>
+        </ul>
+      </div>
+```
 
 ```php
 

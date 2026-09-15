@@ -42,15 +42,15 @@ function pageBanner($args = NULL) {
   }
 
   ?>
-  <div class="page-banner">
-    <div class="page-banner__bg-image" style="background-image: url(<?php echo $args['photo']; ?>);"></div>
-    <div class="page-banner__content container container--narrow">
-      <h1 class="page-banner__title"><?php echo $args['title'] ?></h1>
-      <div class="page-banner__intro">
-        <p><?php echo $args['subtitle']; ?></p>
-      </div>
-    </div>  
+<div class="page-banner">
+  <div class="page-banner__bg-image" style="background-image: url(<?php echo $args['photo']; ?>);"></div>
+  <div class="page-banner__content container container--narrow">
+    <h1 class="page-banner__title"><?php echo $args['title'] ?></h1>
+    <div class="page-banner__intro">
+      <p><?php echo $args['subtitle']; ?></p>
+    </div>
   </div>
+</div>
 <?php }
 
 function university_files() {
@@ -91,7 +91,6 @@ function university_features() {
 add_action('after_setup_theme', 'university_features');
 
 function university_adjust_queries($query) {
-
 
   // campus archive
   if (!is_admin() AND is_post_type_archive('campus') AND $query->is_main_query()) {

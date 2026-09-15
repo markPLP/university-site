@@ -1,5 +1,11 @@
 <?php 
 
+// Ensure the file is being run within WordPress
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+
 // function university_post_types() {
 //   register_post_type('event', array(
 //     'public' => true,
@@ -157,7 +163,27 @@ function university_post_types() {
       ),
       'menu_icon' => 'dashicons-heart'
     ));
+
+  // Slider Post Type
+  register_post_type('slider', array(
+      'capability_type' => 'slider', // Change this to 'post' unless you explicitly create custom capabilities
+      'map_meta_cap' => true,
+      //'show_in_rest' => true, // Enable Gutenberg editor support
+      'supports' => array('title', 'editor', 'thumbnail', 'excerpt'), 
+      'rewrite' => array('slug' => 'hero-sliders'),
+      'has_archive' => true, // Ensure archive support
+      'public' => true, // Make it fully public
+      //'show_ui' => true, // Ensure it shows in the admin dashboard
+      //'show_in_menu' => true, // Explicitly show in the admin menu
+      'labels' => array(
+          'name' => 'Sliders',
+          'add_new_item' => 'Add New Slider',
+          'edit_item' => 'Edit Slider',
+          'all_items' => 'All Sliders',
+          'singular_name' => 'Slider'
+      ),
+      'menu_icon' => 'dashicons-images-alt2' // Better icon for sliders
+  ));
 }
 
 add_action('init', 'university_post_types');
-
